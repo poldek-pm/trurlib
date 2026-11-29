@@ -81,6 +81,9 @@ void trurl_isort_voidp_arr(void **arr, size_t arr_size, t_fn_cmp cmpf);
 extern
 void trurl_qsort_voidp_arr(void **arr, size_t arr_size, t_fn_cmp cmpf);
 
+extern
+void trurl_timsort_voidp_arr(void **arr, size_t arr_size, t_fn_cmp cmpf);
+
 
 #define SORT_SORT  0
 #define SORT_QSORT 1
@@ -91,11 +94,8 @@ static inline tn_tuple *n_tuple_sort_internal(tn_tuple *tu, t_fn_cmp cmpf, int a
 {
     switch (alg) {
         
-        case SORT_SORT:
-            if (tu->size > 10) 
-                trurl_qsort_voidp_arr(&tu->data[0], tu->size, cmpf);
-            else 
-                trurl_isort_voidp_arr(&tu->data[0], tu->size, cmpf);
+        case SORT_SORT:         /* stable, as n_array_sort() */
+            trurl_timsort_voidp_arr(&tu->data[0], tu->size, cmpf);
             break;
 
         case SORT_QSORT:
